@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Record projects and milestones on Base with a wallet-owned build log." />
+    <meta name="theme-color" content="#171918" />
+    <title>Base BuildLog</title>
+    <link rel="icon" href="/assets/buildlog-timeline.png" type="image/png" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Base BuildLog home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Base BuildLog</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="network-chip"><span class="status-dot" aria-hidden="true"></span>Base · 8453</span>
+        <button class="wallet-button" id="connectButton" type="button">Connect wallet</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">ONCHAIN BUILDER RECORD</p>
+          <h1 id="pageTitle">Base BuildLog</h1>
+          <p class="hero-line">Ship work. Leave proof.</p>
+          <p class="hero-support">Deploy a wallet-owned registry, publish projects, and anchor milestones on Base.</p>
+        </div>
+      </section>
+
+      <section class="setup-band" aria-labelledby="setupTitle">
+        <div class="section-heading">
+          <p class="step-label">01 · SETUP</p>
+          <h2 id="setupTitle">Your onchain workspace</h2>
+        </div>
+
+        <div class="setup-controls">
+          <label class="field contract-field">
+            <span>BuildLog contract</span>
+            <div class="input-action">
+              <input id="contractAddress" type="text" inputmode="text" autocomplete="off" placeholder="Deploy or paste a Base contract address" />
+              <button id="loadContractButton" class="secondary-button" type="button">Load</button>
+            </div>
+          </label>
+          <div class="setup-buttons">
+            <button id="switchNetworkButton" class="secondary-button hidden" type="button">Switch to Base</button>
+            <button id="deployButton" class="primary-button" type="button" disabled>Deploy BuildLog</button>
+          </div>
+        </div>
+
+        <dl class="stats" aria-live="polite">
+          <div><dt>Wallet</dt><dd id="walletStat">Not connected</dd></div>
+          <div><dt>Contract deployer</dt><dd id="deployerStat">Not deployed</dd></div>
+          <div><dt>Projects recorded</dt><dd id="projectCountStat">0</dd></div>
+          <div><dt>Contract version</dt><dd id="versionStat">—</dd></div>
+        </dl>
+      </section>
+
+      <div class="transaction-bar" id="transactionBar" role="status" aria-live="polite">
+        <span class="status-indicator" id="transactionIndicator" aria-hidden="true"></span>
+        <span id="transactionMessage">Connect your wallet to begin.</span>
+        <a id="transactionLink" class="hidden" target="_blank" rel="noreferrer">View on BaseScan</a>
+      </div>
+
+      <section class="workspace" aria-label="BuildLog application">
+        <section class="projects-panel" aria-labelledby="projectsTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">02 · READ</p>
+              <h2 id="projectsTitle">Recent projects</h2>
+            </div>
+            <button id="refreshButton" class="text-button" type="button" disabled>Refresh</button>
+          </div>
+          <div class="project-list" id="projectList">
+            <div class="empty-state">
+              <strong>No contract loaded</strong>
+              <p>Connect a wallet, deploy BuildLog, then publish the first project.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="write-panel" aria-labelledby="writeTitle">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="step-label">03 · WRITE</p>
+              <h2 id="writeTitle">Publish proof</h2>
+            </div>
+          </div>
+
+          <div class="segmented-control" role="tablist" aria-label="Publish mode">
+            <button id="projectTab" role="tab" aria-selected="true" aria-controls="projectForm">Create project</button>
+            <button id="milestoneTab" role="tab" aria-selected="false" aria-controls="milestoneForm">Add milestone</button>
+          </div>
+
+          <form id="projectForm" class="publish-form">
+            <label class="field">
+              <span>Project name</span>
+              <input id="projectName" required maxlength="80" value="Base BuildLog" />
+            </label>
+            <label class="field">
+              <span>GitHub repository</span>
+              <input id="repositoryUrl" type="url" required maxlength="240" value="https://github.com/ThunkyBin/base-buildlog" />
+            </label>
+            <label class="field">
+              <span>Metadata or live app URL <small>optional</small></span>
+              <input id="metadataUri" type="url" maxlength="240" placeholder="https://thunkybin.github.io/base-buildlog/" />
+            </label>
+            <button class="primary-button full-button" type="submit" disabled>Record project on Base</button>
+          </form>
+
+          <form id="milestoneForm" class="publish-form hidden">
+            <label class="field">
+              <span>Project ID</span>
+              <input id="milestoneProjectId" type="number" min="1" step="1" required placeholder="1" />
+            </label>
+            <label class="field">
+              <span>Milestone title</span>
+              <input id="milestoneTitle" required maxlength="80" placeholder="Deployed v1 to Base" />
+            </label>
+            <label class="field">
+              <span>Proof URL</span>
+              <input id="proofUri" type="url" required maxlength="240" placeholder="GitHub commit or BaseScan transaction URL" />
+            </label>
+            <button class="primary-button full-button" type="submit" disabled>Add milestone on Base</button>
+          </form>
+
+          <div class="safety-note">
+            <strong>No custody.</strong>
+            <span>This contract cannot receive or transfer ETH. Every write requires your wallet approval.</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>Base BuildLog · Open-source builder infrastructure</span>
+      <a href="https://github.com/ThunkyBin/base-buildlog" target="_blank" rel="noreferrer">Source code</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
